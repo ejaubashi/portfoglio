@@ -11,6 +11,7 @@ const base=new URL(document.baseURI).pathname;
 const routeUrl=path=>base+path.replace(/^\//,'');
 const app=document.querySelector('#app');
 let dark=localStorage.getItem('portfolio-theme')==='dark',grid=false;
+let disposePointerEffects=()=>{};
 function theme(){document.body.classList.toggle('dark',dark);const current=projects.find(p=>location.pathname.includes('/proyectos/'+p.slug));if(current&&!dark)document.body.style.setProperty('--paper',current.color);else document.body.style.removeProperty('--paper');document.querySelector('#theme-label').textContent=dark?'Dark':'Light';document.querySelector('#theme').setAttribute('aria-label',dark?'Cambiar a modo claro':'Cambiar a modo oscuro');}
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let transitionQueue=Promise.resolve();
@@ -51,6 +52,7 @@ function navigate(url,push=true){
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.origin===location.origin&&a.protocol.startsWith('http')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();navigate(a.pathname)}});
 window.addEventListener('popstate',()=>navigate(location.pathname,false));
 function render(){
+ disposePointerEffects();
  const slug=location.pathname.split('/').filter(Boolean).at(-1),project=projects.find(p=>p.slug===slug);
  document.body.classList.toggle('project-page',!!project);document.body.style.removeProperty('--paper');
  if(project){
@@ -68,6 +70,7 @@ function render(){
   app.innerHTML=`<ol class="project-list ${grid?'grid':''}" aria-label="Proyectos seleccionados">${projects.map((p,i)=>`<li><a class="project-row" href="${routeUrl('/proyectos/'+p.slug+'/')}"><span class="number">[0${i+1}]</span><span class="project-name" style="view-transition-name:project-title-${p.slug}">${p.name}</span><span class="category">[${p.category}]</span>${p.slug==='godaddy'?'<span class="previews" aria-hidden="true"><img src="public/godaddy-campaign.jpg" alt=""><img src="public/godaddy-campaign.jpg" alt=""></span>':''}</a></li>`).join('')}</ol>`;
  }
  theme();
+ disposePointerEffects=setupPointerEffects();
 }
 function setupMagneticContact(){
  const contact=document.querySelector('.contact-link');
@@ -98,3 +101,76 @@ function setupGallery(){
 }
 setupMagneticContact();
 render();
+
+function setupPointerEffects(){
+ const controller=new AbortController(),options={signal:controller.signal};
+ const fine=matchMedia('(hover: hover) and (pointer: fine)');
+ const enabled=()=>fine.matches&&!reducedMotion.matches&&!document.hidden;
+ let frame=0,disposed=false,last=0,currentTitle=null,centers=[],strength=0,targetStrength=0;
+ const glyphs=[],measureTitles=[];
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('class','liquid-filter-defs');svg.setAttribute('aria-hidden','true');
+ svg.innerHTML='<defs><filter id="preview-liquid" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.014 0.028" numOctaves="2" seed="8" result="liquid-noise"/><feDisplacementMap in="SourceGraphic" in2="liquid-noise" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></defs>';
+ document.body.append(svg);
+ const displacement=svg.querySelector('feDisplacementMap');
+ const turbulence=svg.querySelector('feTurbulence');
+ for(const title of document.querySelectorAll('.project-name,.project-hero h1')){
+  const text=title.textContent;title.setAttribute('aria-label',text);title.classList.add('reactive-title');
+  title.textContent='';const letters=[];
+  for(const word of text.split(/(\s+)/)){
+   if(/^\s+$/.test(word)){title.append(document.createTextNode(word));continue;}
+   const group=document.createElement('span');group.className='reactive-word';group.setAttribute('aria-hidden','true');
+   for(const char of word){const span=document.createElement('span');span.className='reactive-glyph';span.textContent=char;group.append(span);const glyph={el:span,weight:400,target:400};glyphs.push(glyph);letters.push(glyph);}
+   title.append(group);
+  }
+  const measure=()=>{for(const glyph of letters){glyph.el.style.width='';glyph.el.style.fontVariationSettings='"wght" 400';}for(const glyph of letters)glyph.el.style.width=glyph.el.getBoundingClientRect().width+'px';};
+  measureTitles.push(measure);
+  document.fonts.ready.then(()=>{if(!disposed)measure();});
+  title.addEventListener('pointerenter',()=>{
+   if(!enabled())return;currentTitle=title;centers=letters.map(g=>({glyph:g,x:g.el.getBoundingClientRect().left+g.el.getBoundingClientRect().width/2}));
+  },options);
+  title.addEventListener('pointermove',e=>{
+   if(!enabled()||e.pointerType==='touch')return;
+   if(currentTitle!==title)return;
+   const radius=Math.max(65,parseFloat(getComputedStyle(title).fontSize)*1.7);
+   for(const {glyph,x} of centers){const proximity=Math.max(0,1-Math.abs(x-e.clientX)/radius);glyph.target=400+220*proximity*proximity;}
+   start();
+  },options);
+  title.addEventListener('pointerleave',()=>{for(const g of letters)g.target=400;currentTitle=null;start();},options);
+ }
+ for(const row of document.querySelectorAll('.project-row:has(.previews)')){
+  const preview=row.querySelector('.previews');let previous=null;
+  row.addEventListener('pointermove',e=>{
+   if(!enabled()||e.pointerType==='touch')return;
+   const now=performance.now();
+   const speed=previous?Math.hypot(e.clientX-previous.x,e.clientY-previous.y)/Math.max(8,now-previous.time):.5;
+   previous={x:e.clientX,y:e.clientY,time:now};
+   targetStrength=Math.min(27,7+speed*12);
+   const rect=row.getBoundingClientRect();const fraction=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));
+   turbulence.setAttribute('baseFrequency',`${.012+fraction*.009} ${.024+fraction*.008}`);
+   preview.classList.add('liquid-active');start();
+  },options);
+  row.addEventListener('pointerleave',()=>{previous=null;targetStrength=0;start();},options);
+ }
+ function start(){if(!frame&&!disposed){last=performance.now();frame=requestAnimationFrame(tick);}}
+ function tick(time){
+  frame=0;if(disposed)return;
+  if(!enabled()){reset();return;}
+  const dt=Math.min(3,(time-last)/16.67);last=time;
+  const ease=1-Math.pow(.78,dt);let busy=false;
+  for(const g of glyphs){g.weight+=(g.target-g.weight)*ease;if(Math.abs(g.target-g.weight)<.15)g.weight=g.target;else busy=true;g.el.style.fontVariationSettings=`"wght" ${g.weight.toFixed(2)}`;}
+  strength+=(targetStrength-strength)*(1-Math.pow(.72,dt));targetStrength*=Math.pow(.86,dt);
+  if(strength<.05&&targetStrength<.05){strength=0;targetStrength=0;document.querySelectorAll('.liquid-active').forEach(el=>el.classList.remove('liquid-active'));}else busy=true;
+  displacement.setAttribute('scale',strength.toFixed(2));
+  if(busy)frame=requestAnimationFrame(tick);
+ }
+ function reset(){
+  cancelAnimationFrame(frame);frame=0;currentTitle=null;strength=targetStrength=0;
+  for(const g of glyphs){g.weight=g.target=400;g.el.style.fontVariationSettings='"wght" 400';}
+  displacement.setAttribute('scale','0');document.querySelectorAll('.liquid-active').forEach(el=>el.classList.remove('liquid-active'));
+ }
+ reducedMotion.addEventListener('change',reset,options);fine.addEventListener('change',reset,options);
+ document.addEventListener('visibilitychange',reset,options);window.addEventListener('blur',reset,options);
+ window.addEventListener('resize',()=>{reset();for(const measure of measureTitles)measure();},options);
+ return ()=>{disposed=true;reset();controller.abort();svg.remove();};
+}
