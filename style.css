@@ -17,3 +17,11 @@ html[data-transition="theme"]::view-transition-new(root){z-index:1}
 html[data-transition="theme"] body{transition:none}
 @media(max-width:650px){.identity{gap:10px}.identity>span{font-size:10px;letter-spacing:0}}
 @media(prefers-reduced-motion:reduce){.contact-link{transform:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+@font-face{font-family:InterReactive;src:url('public/fonts/InterVariable.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+.reactive-title{font-family:InterReactive,Arial,Helvetica,sans-serif;font-kerning:none}
+.reactive-word{display:inline-block;white-space:nowrap}
+.reactive-glyph{display:inline-block;font-variation-settings:"wght" 400}
+.liquid-filter-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.previews.liquid-active img{filter:url(#preview-liquid)}
+@media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){.previews.liquid-active img{filter:none}.reactive-glyph{font-variation-settings:"wght" 400!important}}
