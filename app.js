@@ -1,12 +1,5 @@
-const projects=[
- {name:'Beyond the road',slug:'mitsubishi',category:'Brand campaign',color:'#dddccf'},
- {name:'Own your ideas',slug:'safe-creative',category:'Social & digital',color:'#c7b9ed'},
- {name:'A place to belong',slug:'culmia',category:'Digital storytelling',color:'#e9b9a0'},
- {name:'Energy in motion',slug:'repsol',category:'Content & direction',color:'#f2a959'},
- {name:'Built for the bold',slug:'godaddy',category:'Campaign storytelling',color:'#6de0d5'},
- {name:'Closer connections',slug:'olephone',category:'Social & digital',color:'#c7e671'},
- {name:'New horizons',slug:'navantia',category:'Brand stories',color:'#a9c5dd'}
-];
+import {projects} from './projects.js';
+
 const base=new URL(document.baseURI).pathname;
 const routeUrl=path=>base+path.replace(/^\//,'');
 const app=document.querySelector('#app');
@@ -49,25 +42,30 @@ function navigate(url,push=true){
   if(focusTarget){if(focusTarget.tagName==='H1')focusTarget.tabIndex=-1;focusTarget.focus({preventScroll:true});}
  },'project');
 }
-document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.origin===location.origin&&a.protocol.startsWith('http')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();navigate(a.pathname)}});
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.origin===location.origin&&a.pathname.startsWith(base)&&a.protocol.startsWith('http')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();navigate(a.pathname)}});
 window.addEventListener('popstate',()=>navigate(location.pathname,false));
 function render(){
  disposePointerEffects();
- const slug=location.pathname.split('/').filter(Boolean).at(-1),project=projects.find(p=>p.slug===slug);
+ const route=location.pathname.slice(base.length).replace(/\/$/,'');
+ const project=projects.find(p=>route==='proyectos/'+p.slug);
  document.body.classList.toggle('project-page',!!project);document.body.style.removeProperty('--paper');
  if(project){
   if(!dark)document.body.style.setProperty('--paper',project.color);
   const index=projects.indexOf(project),next=projects[(index+1)%projects.length];
   document.title=project.name+' — Endi Jaubashi';
-  const description=project.slug==='godaddy'?'El GOteam de GoDaddy es una campaña creada para ayudar a pequeños empresarios y emprendedores a digitalizar y hacer crecer sus negocios. Colaboramos con varios influencers para aumentar la visibilidad del proyecto y trabajamos en la conceptualización y redacción de los guiones, adaptando el mensaje al tono y público de la marca.':'Una selección de trabajo de '+project.name+'. El contenido completo de este proyecto está pendiente de incorporar.';
-  app.innerHTML=`<section class="project-hero"><h1 style="view-transition-name:project-title-${project.slug}">${project.name}</h1></section><section class="project-info"><p class="credits">[${project.slug==='godaddy'?'Guiones Contenido RRSS':project.category}]</p><p>${description}</p></section><section class="gallery-section" aria-label="Galería del proyecto"><div class="gallery-tools"><span id="counter">[1/4]</span><div class="arrows"><button id="prev" aria-label="Imagen anterior" disabled>←</button><button id="next" aria-label="Imagen siguiente">→</button></div></div><div class="gallery">${Array.from({length:4},(_,i)=>`<figure>${project.slug==='godaddy'?`<img src="public/godaddy-campaign.jpg" alt="GoDaddy GOteam: creadores reunidos en un sofá, imagen ${i+1}" draggable="false">`:`<div class="placeholder-art ${i%2?'alternate':''}">${project.name}<br>${String(i+1).padStart(2,'0')}</div>`}<figcaption>[0${i+1}] ${project.slug==='godaddy'?'GOteam — GoDaddy':'Contenido pendiente'}</figcaption></figure>`).join('')}</div></section><a class="next-project" href="${routeUrl('/proyectos/'+next.slug+'/')}"><small>Siguiente proyecto ↗</small><span>${next.name}</span></a>`;
-  setupGallery();
- }else if(slug==='contacto'){
+  const links=`<div class="project-links">${project.live?`<a href="${project.live}">Ver proyecto ↗</a>`:''}<a href="${project.source}">Ver en GitHub ↗</a></div>`;
+  const image=project.image?`<figure class="project-image"><img src="${project.image.src}" alt="${project.image.alt}" loading="lazy"></figure>`:'';
+  app.innerHTML=`
+   <section class="project-hero"><h1 style="view-transition-name:project-title-${project.slug}">${project.name}</h1></section>
+   <section class="project-info"><p class="credits">[${project.category}]</p><div><p>${project.description}</p>${links}</div></section>
+   ${image}
+   <a class="next-project" href="${routeUrl('/proyectos/'+next.slug+'/')}"><small>Siguiente proyecto ↗</small><span>${next.name}</span></a>`;
+ }else if(route==='contacto'){
   document.title='Let’s talk — Endi Jaubashi';
-  app.innerHTML='<section class="contact-page"><h1>Let’s talk</h1><p>Ideas que conectan.<br>Palabras que hacen que las cosas pasen.</p><p>Los datos de contacto estarán disponibles próximamente.</p><a class="back-link" href="./">← Volver a proyectos</a></section>';
+  app.innerHTML='<section class="contact-page"><h1>Let’s talk</h1><p>Para colaboraciones, puedes encontrarme en GitHub.</p><a href="https://github.com/ejaubashi">Endi Jaubashi en GitHub ↗</a><a class="back-link" href="./">← Volver a proyectos</a></section>';
  }else{
   document.title='Endi Jaubashi — Creative Developer';
-  app.innerHTML=`<ol class="project-list ${grid?'grid':''}" aria-label="Proyectos seleccionados">${projects.map((p,i)=>`<li><a class="project-row" href="${routeUrl('/proyectos/'+p.slug+'/')}"><span class="number">[0${i+1}]</span><span class="project-name" style="view-transition-name:project-title-${p.slug}">${p.name}</span><span class="category">[${p.category}]</span>${p.slug==='godaddy'?'<span class="previews" aria-hidden="true"><img src="public/godaddy-campaign.jpg" alt=""><img src="public/godaddy-campaign.jpg" alt=""></span>':''}</a></li>`).join('')}</ol>`;
+  app.innerHTML=`<ol class="project-list ${grid?'grid':''}" aria-label="Proyectos seleccionados">${projects.map((p,i)=>`<li><a class="project-row" href="${routeUrl('/proyectos/'+p.slug+'/')}"><span class="number">[0${i+1}]</span><span class="project-name" style="view-transition-name:project-title-${p.slug}">${p.name}</span><span class="category">[${p.category}]</span>${p.image?`<span class="previews" aria-hidden="true"><img src="${p.image.src}" alt=""></span>`:''}</a></li>`).join('')}</ol>`;
  }
  theme();
  disposePointerEffects=setupPointerEffects();
@@ -87,17 +85,6 @@ function setupMagneticContact(){
  });
  for(const event of ['pointerleave','pointercancel','pointerdown','focus','blur'])contact.addEventListener(event,reset);
  reducedMotion.addEventListener('change',reset);finePointer.addEventListener('change',reset);
-}
-function setupGallery(){
- const gallery=document.querySelector('.gallery'),prev=document.querySelector('#prev'),next=document.querySelector('#next');
- const step=()=>gallery.querySelector('figure').getBoundingClientRect().width+parseFloat(getComputedStyle(gallery).gap);
- const update=()=>{const i=Math.round(gallery.scrollLeft/step());document.querySelector('#counter').textContent=`[${Math.min(i+1,4)}/4]`;prev.disabled=gallery.scrollLeft<5;next.disabled=gallery.scrollLeft>=gallery.scrollWidth-gallery.clientWidth-5};
- prev.onclick=()=>gallery.scrollBy({left:-step(),behavior:'smooth'});next.onclick=()=>gallery.scrollBy({left:step(),behavior:'smooth'});gallery.addEventListener('scroll',update,{passive:true});
- gallery.tabIndex=0;gallery.setAttribute('aria-label','Imágenes del proyecto; usa las flechas para navegar');gallery.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();next.click()}if(e.key==='ArrowLeft'){e.preventDefault();prev.click()}};
- let start=0,left=0,drag=false;
- gallery.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;drag=true;start=e.clientX;left=gallery.scrollLeft;gallery.classList.add('dragging');gallery.setPointerCapture(e.pointerId)});
- gallery.addEventListener('pointermove',e=>{if(drag)gallery.scrollLeft=left+start-e.clientX});
- const end=()=>{drag=false;gallery.classList.remove('dragging')};gallery.addEventListener('pointerup',end);gallery.addEventListener('pointercancel',end);
 }
 setupMagneticContact();
 render();
