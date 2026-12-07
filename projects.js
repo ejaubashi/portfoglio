@@ -2,45 +2,54 @@ export const projects = [
   {
     name: 'Shift',
     slug: 'shift',
-    category: 'Diseño interactivo',
+    category: 'Interactive design',
     color: '#cddbf9',
-    description: 'Una adaptación de Grids S03 de Obys que explora la forma, el espacio y el movimiento con una identidad visual propia. Incluye un laboratorio de composición para organizar imágenes sobre una retícula, compartir el resultado y exportarlo como SVG.',
+    description: 'An adaptation of Obys’s Grids S03 that explores form, space, and motion through a new visual identity. A composition lab lets visitors arrange images on a grid, share their layouts, and export them as SVGs.',
     source: 'https://github.com/ejaubashi/shift',
     live: 'https://ejaubashi.github.io/shift/'
   },
   {
     name: 'Flyshare',
     slug: 'flyshare',
-    category: 'Experiencia 3D',
+    category: '3D experience',
     color: '#d8dfe5',
-    description: 'Una experiencia web en React y Three.js para explorar las naves Origin, Asterion y Spectre. El visor 3D permite orbitar cada nave, acercar la cámara y examinar su diseño.',
+    description: 'A React and Three.js experience featuring the Origin, Asterion, and Spectre spacecraft. The 3D viewer lets visitors orbit each spacecraft, zoom in, and examine its design.',
     source: 'https://github.com/ejaubashi/flyshare',
     live: 'https://ejaubashi.github.io/flyshare/'
   },
   {
     name: 'Art Gallery',
     slug: 'art-gallery',
-    category: 'Galería digital',
+    category: 'Digital gallery',
     color: '#e5e3f7',
-    description: 'Una galería digital de pintura contemporánea. El recorrido en espiral permite explorar las obras en un espacio tridimensional y consultar la ficha de cada pieza.',
+    description: 'A digital gallery of contemporary painting. Visitors follow a spiral through a three-dimensional space and open individual artworks to read about them.',
     source: 'https://github.com/ejaubashi/t008',
     live: 'https://ejaubashi.github.io/t008/'
   },
   {
+    name: 'Benno’s Light',
+    slug: 'bennos-light',
+    category: 'Interactive exhibition',
+    color: '#f0dfda',
+    description: 'An immersive exhibition about memory, history, and the testimony of Holocaust survivor Benno Kern. Visitors can explore four rooms with sculptural light installations, paintings, and historical photographs.',
+    source: 'https://github.com/ejaubashi/t013',
+    live: 'https://ejaubashi.github.io/t013/'
+  },
+  {
     name: 'Evoxa',
     slug: 'evoxa',
-    category: 'IA generativa',
+    category: 'Generative AI',
     color: '#ddd2f4',
-    description: 'Una experiencia web que transforma su atmósfera visual y sonora según cómo se mueve e interactúa cada visitante. Combina escenas 3D, audio generativo y Dream Mode, que usa IA para generar nuevas paletas y narraciones.',
+    description: 'A web experience that changes its visual and sonic atmosphere as visitors move and interact. It combines 3D scenes, generative audio, and Dream Mode, which uses AI to create new palettes and narratives.',
     source: 'https://github.com/ejaubashi/evoxa',
     live: 'https://evoxa.life'
   },
   {
     name: 'Morphesia',
     slug: 'morphesia',
-    category: 'Concepto WebGL',
+    category: 'WebGL concept',
     color: '#b7e3dd',
-    description: 'Un concepto de pieza digital interactiva que combina imágenes, vídeo y texto en una narrativa continua. La propuesta explora cómo WebGL, GSAP y React pueden hacer que la composición responda a las acciones del visitante.',
+    description: 'An interactive digital artwork concept that combines images, video, and text into a continuous narrative. It explores how WebGL, GSAP, and React can make the composition respond to visitors’ actions.',
     source: 'https://github.com/ejaubashi/morphesia'
   }
 ];

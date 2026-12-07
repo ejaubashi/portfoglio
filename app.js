@@ -5,7 +5,7 @@ const routeUrl=path=>base+path.replace(/^\//,'');
 const app=document.querySelector('#app');
 let dark=localStorage.getItem('portfolio-theme')==='dark',grid=false;
 let disposePointerEffects=()=>{};
-function theme(){document.body.classList.toggle('dark',dark);const current=projects.find(p=>location.pathname.includes('/proyectos/'+p.slug));if(current&&!dark)document.body.style.setProperty('--paper',current.color);else document.body.style.removeProperty('--paper');document.querySelector('#theme-label').textContent=dark?'Dark':'Light';document.querySelector('#theme').setAttribute('aria-label',dark?'Cambiar a modo claro':'Cambiar a modo oscuro');}
+function theme(){document.body.classList.toggle('dark',dark);const current=projects.find(p=>location.pathname.includes('/proyectos/'+p.slug));if(current&&!dark)document.body.style.setProperty('--paper',current.color);else document.body.style.removeProperty('--paper');document.querySelector('#theme-label').textContent=dark?'Dark':'Light';document.querySelector('#theme').setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');}
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let transitionQueue=Promise.resolve();
 function animateChange(update,kind,origin){
@@ -53,19 +53,19 @@ function render(){
   if(!dark)document.body.style.setProperty('--paper',project.color);
   const index=projects.indexOf(project),next=projects[(index+1)%projects.length];
   document.title=project.name+' — Endi Jaubashi';
-  const links=`<div class="project-links">${project.live?`<a href="${project.live}">Ver proyecto ↗</a>`:''}<a href="${project.source}">Ver en GitHub ↗</a></div>`;
+  const links=`<div class="project-links">${project.live?`<a href="${project.live}">Open project ↗</a>`:''}<a href="${project.source}">View on GitHub ↗</a></div>`;
   const image=project.image?`<figure class="project-image"><img src="${project.image.src}" alt="${project.image.alt}" loading="lazy"></figure>`:'';
   app.innerHTML=`
    <section class="project-hero"><h1 style="view-transition-name:project-title-${project.slug}">${project.name}</h1></section>
    <section class="project-info"><p class="credits">[${project.category}]</p><div><p>${project.description}</p>${links}</div></section>
    ${image}
-   <a class="next-project" href="${routeUrl('/proyectos/'+next.slug+'/')}"><small>Siguiente proyecto ↗</small><span>${next.name}</span></a>`;
+   <a class="next-project" href="${routeUrl('/proyectos/'+next.slug+'/')}"><small>Next project ↗</small><span>${next.name}</span></a>`;
  }else if(route==='contacto'){
   document.title='Let’s talk — Endi Jaubashi';
-  app.innerHTML='<section class="contact-page"><h1>Let’s talk</h1><p>Para colaboraciones, puedes encontrarme en GitHub.</p><a href="https://github.com/ejaubashi">Endi Jaubashi en GitHub ↗</a><a class="back-link" href="./">← Volver a proyectos</a></section>';
+  app.innerHTML='<section class="contact-page"><h1>Let’s talk</h1><p>For collaborations, find me on GitHub.</p><a href="https://github.com/ejaubashi">Endi Jaubashi on GitHub ↗</a><a class="back-link" href="./">← Back to projects</a></section>';
  }else{
   document.title='Endi Jaubashi — Creative Developer';
-  app.innerHTML=`<ol class="project-list ${grid?'grid':''}" aria-label="Proyectos seleccionados">${projects.map((p,i)=>`<li><a class="project-row" href="${routeUrl('/proyectos/'+p.slug+'/')}"><span class="number">[0${i+1}]</span><span class="project-name" style="view-transition-name:project-title-${p.slug}">${p.name}</span><span class="category">[${p.category}]</span>${p.image?`<span class="previews" aria-hidden="true"><img src="${p.image.src}" alt=""></span>`:''}</a></li>`).join('')}</ol>`;
+  app.innerHTML=`<ol class="project-list ${grid?'grid':''}" aria-label="Selected projects">${projects.map((p,i)=>`<li><a class="project-row" href="${routeUrl('/proyectos/'+p.slug+'/')}"><span class="number">[0${i+1}]</span><span class="project-name" style="view-transition-name:project-title-${p.slug}">${p.name}</span><span class="category">[${p.category}]</span>${p.image?`<span class="previews" aria-hidden="true"><img src="${p.image.src}" alt=""></span>`:''}</a></li>`).join('')}</ol>`;
  }
  theme();
  disposePointerEffects=setupPointerEffects();
