@@ -18,6 +18,15 @@ export const projects = [
     live: 'https://ejaubashi.github.io/flyshare/'
   },
   {
+    name: 'Art Gallery',
+    slug: 'art-gallery',
+    category: 'Galería digital',
+    color: '#e5e3f7',
+    description: 'Una galería digital de pintura contemporánea. El recorrido en espiral permite explorar las obras en un espacio tridimensional y consultar la ficha de cada pieza.',
+    source: 'https://github.com/ejaubashi/t008',
+    live: 'https://ejaubashi.github.io/t008/'
+  },
+  {
     name: 'Evoxa',
     slug: 'evoxa',
     category: 'IA generativa',
