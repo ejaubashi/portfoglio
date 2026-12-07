@@ -24,4 +24,4 @@ Deploy the contents of `dist/` to the `gh-pages` branch. In the repository's **S
 
 ## Pointer effects
 
-Project titles use the locally hosted Inter variable font (SIL Open Font License; see `public/fonts/Inter-LICENSE.txt`). Nearby letters smoothly increase from weight 400 to at most 620, with measured glyph widths to avoid layout shifts. Rows with preview images use an SVG displacement filter for a brief liquid ripple driven by pointer speed. Both enhancements are disabled for coarse pointers and reduced-motion preferences, settle after interaction, and clean up when changing routes.
+Hover a project title or focus its link with the keyboard to reveal a screenshot. Pointer movement adds a brief ripple to the preview and increases the weight of nearby letters. A reduced-motion preference keeps the screenshot visible without animation. Project titles use the locally hosted Inter variable font (SIL Open Font License, see `public/fonts/Inter-LICENSE.txt`).
