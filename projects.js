@@ -61,13 +61,5 @@ export const projects = [
     description: 'A web experience that changes its visual and sonic atmosphere as visitors move and interact. It combines 3D scenes, generative audio, and Dream Mode, which uses AI to create new palettes and narratives.',
     source: 'https://github.com/ejaubashi/evoxa',
     live: 'https://evoxa.life'
-  },
-  {
-    name: 'Morphesia',
-    slug: 'morphesia',
-    category: 'WebGL concept',
-    color: '#b7e3dd',
-    description: 'An interactive digital artwork concept that combines images, video, and text into a continuous narrative. It explores how WebGL, GSAP, and React can make the composition respond to visitors’ actions.',
-    source: 'https://github.com/ejaubashi/morphesia'
   }
 ];
