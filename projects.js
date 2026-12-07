@@ -45,11 +45,11 @@ export const projects = [
     live: 'https://ejaubashi.github.io/t015/'
   },
   {
-    name: 'GANE',
+    name: 'Gane',
     slug: 'gane',
     category: 'Product experience',
     color: '#e5e2de',
-    description: 'A digital showcase adapted from OTTO Objects for GANE’s Vase U collection. Product photography and scroll-driven motion introduce the steel-and-glass vase in three sizes.',
+    description: 'A digital showcase adapted from OTTO Objects for Gane’s Vase U collection. Product photography and scroll-driven motion introduce the steel-and-glass vase in three sizes.',
     source: 'https://github.com/ejaubashi/t016',
     live: 'https://ejaubashi.github.io/t016/'
   },
