@@ -36,6 +36,15 @@ export const projects = [
     live: 'https://ejaubashi.github.io/t013/'
   },
   {
+    name: 'Sweet Tape',
+    slug: 'sweet-tape',
+    category: 'Interactive product site',
+    color: '#f7d8e3',
+    description: 'A scroll-driven site that turns everyday tape into an interactive product experience. Visitors can explore an animated collection, customize a 3D tape roll, and use it in a collage playground.',
+    source: 'https://github.com/ejaubashi/t015',
+    live: 'https://ejaubashi.github.io/t015/'
+  },
+  {
     name: 'Evoxa',
     slug: 'evoxa',
     category: 'Generative AI',

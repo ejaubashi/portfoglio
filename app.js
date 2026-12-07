@@ -1,4 +1,4 @@
-import {projects} from './projects.js?v=35b22a7bb13c';
+import {projects} from './projects.js?v=2e155aec1754';
 
 const base=new URL(document.baseURI).pathname;
 const routeUrl=path=>base+path.replace(/^\//,'');
