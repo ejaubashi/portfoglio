@@ -9,6 +9,15 @@ export const projects = [
     live: 'https://ejaubashi.github.io/shift/'
   },
   {
+    name: 'Flyshare',
+    slug: 'flyshare',
+    category: 'Experiencia 3D',
+    color: '#d8dfe5',
+    description: 'Una experiencia web en React y Three.js para explorar las naves Origin, Asterion y Spectre. El visor 3D permite orbitar cada nave, acercar la cámara y examinar su diseño.',
+    source: 'https://github.com/ejaubashi/flyshare',
+    live: 'https://ejaubashi.github.io/flyshare/'
+  },
+  {
     name: 'Evoxa',
     slug: 'evoxa',
     category: 'IA generativa',
