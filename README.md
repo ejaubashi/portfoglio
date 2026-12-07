@@ -1,6 +1,6 @@
 # Endi Jaubashi · Creative Developer
 
-A responsive portfolio featuring Shift, Flyshare, Art Gallery, Benno’s Light, Sweet Tape, GANE, and Evoxa. Runs on Node.js 20+ with no external dependencies.
+A responsive portfolio featuring Shift, Flyshare, Art Gallery, Benno’s Light, Sweet Tape, Gane, and Evoxa. Runs on Node.js 20+ with no external dependencies.
 
 ```sh
 npm run dev
