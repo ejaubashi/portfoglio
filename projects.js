@@ -2,6 +2,7 @@ export const projects = [
   {
     name: 'Shift',
     slug: 'shift',
+    preview: 'public/previews/shift.jpg',
     category: 'Interactive design',
     color: '#cddbf9',
     description: 'An adaptation of Obys’s Grids S03 that explores form, space, and motion through a new visual identity. A composition lab lets visitors arrange images on a grid, share their layouts, and export them as SVGs.',
@@ -11,6 +12,7 @@ export const projects = [
   {
     name: 'Flyshare',
     slug: 'flyshare',
+    preview: 'public/previews/flyshare.jpg',
     category: '3D experience',
     color: '#d8dfe5',
     description: 'A React and Three.js experience featuring the Origin, Asterion, and Spectre spacecraft. The 3D viewer lets visitors orbit each spacecraft, zoom in, and examine its design.',
@@ -20,6 +22,7 @@ export const projects = [
   {
     name: 'Art Gallery',
     slug: 'art-gallery',
+    preview: 'public/previews/art-gallery.jpg',
     category: 'Digital gallery',
     color: '#e5e3f7',
     description: 'A digital gallery of contemporary painting. Visitors follow a spiral through a three-dimensional space and open individual artworks to read about them.',
@@ -29,6 +32,7 @@ export const projects = [
   {
     name: 'Benno’s Light',
     slug: 'bennos-light',
+    preview: 'public/previews/bennos-light.jpg',
     category: 'Interactive exhibition',
     color: '#f0dfda',
     description: 'An immersive exhibition about memory, history, and the testimony of Holocaust survivor Benno Kern. Visitors can explore four rooms with sculptural light installations, paintings, and historical photographs.',
@@ -38,6 +42,7 @@ export const projects = [
   {
     name: 'Sweet Tape',
     slug: 'sweet-tape',
+    preview: 'public/previews/sweet-tape.jpg',
     category: 'Interactive product site',
     color: '#f7d8e3',
     description: 'A scroll-driven site that turns everyday tape into an interactive product experience. Visitors can explore an animated collection, customize a 3D tape roll, and use it in a collage playground.',
@@ -47,6 +52,7 @@ export const projects = [
   {
     name: 'Gane',
     slug: 'gane',
+    preview: 'public/previews/gane.jpg',
     category: 'Product experience',
     color: '#e5e2de',
     description: 'A digital showcase adapted from OTTO Objects for Gane’s Vase U collection. Product photography and scroll-driven motion introduce the steel-and-glass vase in three sizes.',
@@ -56,6 +62,7 @@ export const projects = [
   {
     name: 'Evoxa',
     slug: 'evoxa',
+    preview: 'public/previews/evoxa.jpg',
     category: 'Generative AI',
     color: '#ddd2f4',
     description: 'A web experience that changes its visual and sonic atmosphere as visitors move and interact. It combines 3D scenes, generative audio, and Dream Mode, which uses AI to create new palettes and narratives.',

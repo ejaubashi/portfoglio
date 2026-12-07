@@ -1,4 +1,4 @@
-import {projects} from './projects.js?v=f74ba9ac97fd';
+import {projects} from './projects.js?v=51836744f559';
 
 const base=new URL(document.baseURI).pathname;
 const routeUrl=path=>base+path.replace(/^\//,'');
@@ -65,7 +65,16 @@ function render(){
   app.innerHTML='<section class="contact-page"><h1>Let’s talk</h1><p>For collaborations, find me on GitHub.</p><a href="https://github.com/ejaubashi">Endi Jaubashi on GitHub ↗</a><a class="back-link" href="./">← Back to projects</a></section>';
  }else{
   document.title='Endi Jaubashi — Creative Developer';
-  app.innerHTML=`<ol class="project-list ${grid?'grid':''}" aria-label="Selected projects">${projects.map((p,i)=>`<li><a class="project-row" href="${routeUrl('/proyectos/'+p.slug+'/')}"><span class="number">[0${i+1}]</span><span class="project-name" style="view-transition-name:project-title-${p.slug}">${p.name}</span><span class="category">[${p.category}]</span>${p.image?`<span class="previews" aria-hidden="true"><img src="${p.image.src}" alt=""></span>`:''}</a></li>`).join('')}</ol>`;
+  const rows=projects.map((p,i)=>{
+   const preview=p.preview??p.image?.src;
+   return `<li><a class="project-row" href="${routeUrl('/proyectos/'+p.slug+'/')}">
+    <span class="number">[0${i+1}]</span>
+    <span class="project-name" style="view-transition-name:project-title-${p.slug}">${p.name}</span>
+    <span class="category">[${p.category}]</span>
+    ${preview?`<span class="previews" aria-hidden="true"><img src="${preview}" alt="" loading="lazy" decoding="async"></span>`:''}
+   </a></li>`;
+  }).join('');
+  app.innerHTML=`<ol class="project-list ${grid?'grid':''}" aria-label="Selected projects">${rows}</ol>`;
  }
  theme();
  disposePointerEffects=setupPointerEffects();
@@ -126,18 +135,19 @@ function setupPointerEffects(){
   title.addEventListener('pointerleave',()=>{for(const g of letters)g.target=400;currentTitle=null;start();},options);
  }
  for(const row of document.querySelectorAll('.project-row:has(.previews)')){
-  const preview=row.querySelector('.previews');let previous=null;
-  row.addEventListener('pointermove',e=>{
+  const preview=row.querySelector('.previews'),title=row.querySelector('.project-name');
+  let previous=null;
+  title.addEventListener('pointermove',e=>{
    if(!enabled()||e.pointerType==='touch')return;
    const now=performance.now();
    const speed=previous?Math.hypot(e.clientX-previous.x,e.clientY-previous.y)/Math.max(8,now-previous.time):.5;
    previous={x:e.clientX,y:e.clientY,time:now};
    targetStrength=Math.min(27,7+speed*12);
-   const rect=row.getBoundingClientRect();const fraction=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));
+   const rect=title.getBoundingClientRect();const fraction=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));
    turbulence.setAttribute('baseFrequency',`${.012+fraction*.009} ${.024+fraction*.008}`);
    preview.classList.add('liquid-active');start();
   },options);
-  row.addEventListener('pointerleave',()=>{previous=null;targetStrength=0;start();},options);
+  title.addEventListener('pointerleave',()=>{previous=null;targetStrength=0;start();},options);
  }
  function start(){if(!frame&&!disposed){last=performance.now();frame=requestAnimationFrame(tick);}}
  function tick(time){
