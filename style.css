@@ -25,3 +25,32 @@ html[data-transition="theme"] body{transition:none}
 .liquid-filter-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 .previews.liquid-active img{filter:url(#preview-liquid)}
 @media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){.previews.liquid-active img{filter:none}.reactive-glyph{font-variation-settings:"wght" 400!important}}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 24px;
+}
+.project-links a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.project-image {
+  margin: 0 2.62vw 80px;
+}
+.project-image img {
+  display: block;
+  width: 100%;
+  max-width: 1100px;
+  height: auto;
+  margin-inline: auto;
+}
+@media (max-width: 650px) {
+  .project-hero h1 {
+    font-size: min(20vw, 65px);
+  }
+  .project-image {
+    margin-inline: 6vw;
+  }
+}
