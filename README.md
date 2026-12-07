@@ -14,13 +14,13 @@ Edit `projects.js` to update the portfolio selection, copy, and links. The stati
 
 ## GitHub Pages
 
-The production build supports the repository URL `/t006/`:
+The production build uses the repository path `/portfoglio/` on GitHub Pages.
 
 ```sh
-SITE_BASE=/t006/ npm run build
+SITE_BASE=/portfoglio/ npm run build
 ```
 
-Deploy the contents of `dist/` to the `gh-pages` branch. In the repository's **Settings → Pages**, select **Deploy from a branch**, branch **gh-pages**, folder **/ (root)**. The expected address is `https://ejaubashi.github.io/t006/` once GitHub confirms deployment. Project and contact routes have generated index files so direct links and page reloads work.
+Deploy the contents of `dist/` to the `gh-pages` branch. In the repository's **Settings → Pages**, select **Deploy from a branch**, branch **gh-pages**, folder **/ (root)**. The portfolio is published at `https://ejaubashi.github.io/portfoglio/`. Project and contact routes have generated index files so direct links and page reloads work.
 
 ## Pointer effects
 
